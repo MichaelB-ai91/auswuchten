@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Messertrommel-Auswuchtung</title>
+  <meta name="theme-color" content="#1b1f23">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon-192.png">
+  <link rel="apple-touch-icon" href="icon-180.png">
+  <meta name="apple-mobile-web-app-title" content="Auswuchten">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Messertrommel</h1>
+      <p id="kopf-info">Auswuchtung</p>
+    </div>
+    <button type="button" id="kontakt-knopf" class="link">ℹ Kontakt: Michael B.</button>
+  </header>
+
+  <main>
+    <section id="ansicht-start" hidden>
+      <h2>Wie viele Messer hat die Trommel?</h2>
+      <p class="leise">Anzahl bei voller Bestückung</p>
+      <div id="groessen" class="raster zwei"></div>
+      <h2>Bestückung</h2>
+      <div id="varianten" class="raster drei"></div>
+      <p id="bedarf" class="leise"></p>
+      <button type="button" id="start-weiter" class="haupt">Gewichte erfassen</button>
+    </section>
+
+    <section id="ansicht-eingabe" hidden>
+      <div class="fortschritt"><div id="fortschritt-balken"></div></div>
+      <p id="fortschritt-text" class="leise"></p>
+
+      <form id="eingabe-form" class="karte" novalidate autocomplete="off">
+        <label for="gewicht" id="messer-titel"></label>
+        <div class="eingabe-zeile">
+          <button type="button" id="zurueck" aria-label="Vorheriges Messer">◀</button>
+          <input id="gewicht" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" enterkeyhint="next">
+          <span class="einheit">g</span>
+        </div>
+        <p id="fehler" class="fehler" role="alert"></p>
+        <button type="submit" id="weiter" class="haupt">Weiter ▶</button>
+      </form>
+
+      <p id="veraltet" class="warnung" hidden>⚠ Gewichte geändert – bitte neu berechnen</p>
+      <button type="button" id="berechnen" class="haupt"></button>
+      <button type="button" id="zum-ergebnis" hidden>Letztes Ergebnis ansehen</button>
+
+      <dl id="statistik"></dl>
+      <h2>Alle Messer</h2>
+      <p class="leise">Antippen zum Ändern</p>
+      <div id="messer-raster" class="raster vier"></div>
+
+      <div class="raster zwei fuss">
+        <button type="button" id="trommel-aendern">Trommel ändern</button>
+        <button type="button" id="zuruecksetzen" class="gefahr">Zurücksetzen</button>
+      </div>
+    </section>
+
+    <section id="ansicht-ergebnis" hidden>
+      <button type="button" id="zur-eingabe">◀ Zurück zu den Gewichten</button>
+      <p id="veraltet-ergebnis" class="warnung" hidden>⚠ Gewichte geändert – bitte neu berechnen</p>
+      <div id="gesamt" class="karte"></div>
+      <nav class="reiter">
+        <button type="button" data-reiter="einbau">Einbautabelle</button>
+        <button type="button" data-reiter="grafik">Trommel-Grafik</button>
+      </nav>
+      <div id="reiter-einbau"></div>
+      <div id="reiter-grafik" hidden></div>
+    </section>
+  </main>
+
+  <footer>Erstellt mit Unterstützung von Claude (Anthropic).</footer>
+
+  <dialog id="frage">
+    <p id="frage-text"></p>
+    <form method="dialog" class="raster zwei">
+      <button value="nein">Nein</button>
+      <button value="ja" class="haupt">Ja</button>
+    </form>
+  </dialog>
+
+  <dialog id="kontakt">
+    <p>Bei Fragen oder Problemen wenden Sie sich bitte an:</p>
+    <p><strong>Michael B.</strong></p>
+    <form method="dialog"><button>Schließen</button></form>
+  </dialog>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
